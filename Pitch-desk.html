@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Investment Opportunity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .profit-card {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .risk-card {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .equity-card {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 1.25rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #3b82f6;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.5rem;
+            top: 0.25rem;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background: #3b82f6;
+            border: 3px solid white;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <div class="container mx-auto px-4 py-12 max-w-6xl">
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4" data-aos="fade-down"> Investment Opportunity</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto" data-aos="fade-up"> Using ₦500 Million Overdraft Facility</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <div class="profit-card p-6" data-aos="fade-right">
+                <div class="flex items-center mb-4">
+                    <div class="bg-blue-100 p-3 rounded-full mr-4">
+                        <i data-feather="dollar-sign" class="text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800">Profit Potential</h3>
+                </div>
+                <p class="text-gray-700 mb-4">Estimated ₦25 million annual net profit after all expenses and defaults.</p>
+                <div class="bg-white rounded-lg p-4">
+                    <canvas id="profitChart" height="150"></canvas>
+                </div>
+            </div>
+
+            <div class="risk-card p-6" data-aos="fade-up">
+                <div class="flex items-center mb-4">
+                    <div class="bg-red-100 p-3 rounded-full mr-4">
+                        <i data-feather="alert-triangle" class="text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800">Risk Management</h3>
+                </div>
+                <p class="text-gray-700 mb-4">Conservative 5% default rate built into calculations with ₦50 million equity buffer.</p>
+                <div class="bg-white rounded-lg p-4">
+                    <canvas id="riskChart" height="150"></canvas>
+                </div>
+            </div>
+
+            <div class="equity-card p-6" data-aos="fade-left">
+                <div class="flex items-center mb-4">
+                    <div class="bg-green-100 p-3 rounded-full mr-4">
+                        <i data-feather="trending-up" class="text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800">Equity Returns</h3>
+                </div>
+                <p class="text-gray-700 mb-4">50-70% annual return on your ₦50 million equity investment.</p>
+                <div class="bg-white rounded-lg p-4">
+                    <canvas id="returnChart" height="150"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-16" data-aos="fade-up">
+            <div class="p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Investment Overview</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Financial Structure</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i data-feather="check-circle" class="text-green-500 mr-3 mt-1"></i>
+                                <span><span class="font-semibold">₦500 million</span> overdraft facility from a commercial Bank</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check-circle" class="text-green-500 mr-3 mt-1"></i>
+                                <span><span class="font-semibold">₦50 million</span> equity contribution (not lost, held as buffer)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check-circle" class="text-green-500 mr-3 mt-1"></i>
+                                <span><span class="font-semibold">21%</span> annual interest paid to bank</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check-circle" class="text-green-500 mr-3 mt-1"></i>
+                                <span><span class="font-semibold">30-35%</span> annual interest charged to borrowers</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Loan Cycle Details</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i data-feather="clock" class="text-blue-500 mr-3 mt-1"></i>
+                                <span><span class="font-semibold">60 days</span> per loan cycle</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="repeat" class="text-blue-500 mr-3 mt-1"></i>
+                                <span><span class="font-semibold">6 cycles</span> per year (capital rotation)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="dollar-sign" class="text-blue-500 mr-3 mt-1"></i>
+                                <span><span class="font-semibold">₦25 million</span> interest earned per cycle</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="shield" class="text-blue-500 mr-3 mt-1"></i>
+                                <span><span class="font-semibold">5%</span> default rate (₦2.5 million/cycle)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            <div class="bg-white rounded-xl shadow-lg p-8" data-aos="fade-right">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Profit Calculation Breakdown</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3 class="font-semibold text-lg text-gray-800">Per Cycle (60 days)</h3>
+                        <div class="ml-4 mt-2">
+                            <p class="text-gray-700"><span class="font-medium">Interest Earned:</span> ₦25 million</p>
+                            <p class="text-gray-700"><span class="font-medium">Bank Payment:</span> -₦17.5 million</p>
+                            <p class="text-gray-700"><span class="font-medium">Gross Profit:</span> ₦7.5 million</p>
+                            <p class="text-gray-700"><span class="font-medium">Default (5%):</span> -₦2.5 million</p>
+                            <p class="text-gray-700 font-bold"><span class="font-medium">Net Profit:</span> ₦5 million</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <h3 class="font-semibold text-lg text-gray-800">Annual Projection (6 cycles)</h3>
+                        <div class="ml-4 mt-2">
+                            <p class="text-gray-700"><span class="font-medium">Total Profit:</span> ₦30 million</p>
+                            <p class="text-gray-700"><span class="font-medium">Bank Fee (1%):</span> -₦5 million</p>
+                            <p class="text-gray-700 font-bold"><span class="font-medium">Final Net Profit:</span> ₦25 million</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-8" data-aos="fade-left">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">ROI Analysis</h2>
+                <div class="flex flex-col space-y-6">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Equity Investment</span>
+                            <span class="font-bold">₦50 million</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-4">
+                            <div class="bg-blue-600 h-4 rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Conservative ROI (50%)</span>
+                            <span class="font-bold">₦25 million</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-4">
+                            <div class="bg-green-500 h-4 rounded-full" style="width: 50%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Optimized ROI (60-70%)</span>
+                            <span class="font-bold">₦30-35 million</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-4">
+                            <div class="bg-purple-600 h-4 rounded-full" style="width: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 bg-blue-50 p-4 rounded-lg">
+                    <h3 class="font-semibold text-blue-800 mb-2">Key Takeaway</h3>
+                    <p class="text-blue-700">Your ₦50 million equity investment could generate returns of 50-70% annually through this microfinance lending model.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-16" data-aos="fade-up">
+            <div class="p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Risk Mitigation Strategies</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-gray-50 p-5 rounded-lg">
+                        <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                            <i data-feather="shield" class="text-blue-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Strict Credit Checks</h3>
+                        <p class="text-gray-600">Comprehensive borrower screening to minimize defaults.</p>
+                    </div>
+                    <div class="bg-gray-50 p-5 rounded-lg">
+                        <div class="bg-green-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                            <i data-feather="dollar-sign" class="text-green-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Equity Buffer</h3>
+                        <p class="text-gray-600">Your ₦50 million acts as protection against unexpected losses.</p>
+                    </div>
+                    <div class="bg-gray-50 p-5 rounded-lg">
+                        <div class="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                            <i data-feather="activity" class="text-purple-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Portfolio Diversification</h3>
+                        <p class="text-gray-600">Spread risk across multiple borrowers and sectors.</p>
+                    </div>
+                    <div class="bg-gray-50 p-5 rounded-lg">
+                        <div class="bg-yellow-100 w-12 h-12 rounded-full flex items-center justify-center mb-4">
+                            <i data-feather="monitor" class="text-yellow-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Active Monitoring</h3>
+                        <p class="text-gray-600">Regular loan performance tracking and early intervention.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button id="downloadPDF" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full inline-flex items-center transition duration-300 transform hover:scale-105">
+                <i data-feather="download" class="mr-2"></i>
+                Download Full Report as PDF
+            </button>
+        </div>
+    </div>
+
+    <script>
+        AOS.init();
+        feather.replace();
+
+        // Profit Chart
+        const profitCtx = document.getElementById('profitChart').getContext('2d');
+        const profitChart = new Chart(profitCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Cycle 1', 'Cycle 2', 'Cycle 3', 'Cycle 4', 'Cycle 5', 'Cycle 6'],
+                datasets: [{
+                    label: 'Net Profit (₦m)',
+                    data: [5, 5, 5, 5, 5, 5],
+                    backgroundColor: '#3B82F6',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Million Naira'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Risk Chart
+        const riskCtx = document.getElementById('riskChart').getContext('2d');
+        const riskChart = new Chart(riskCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Successful Repayment', 'Defaults'],
+                datasets: [{
+                    data: [95, 5],
+                    backgroundColor: ['#10B981', '#EF4444'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+        // Return Chart
+        const returnCtx = document.getElementById('returnChart').getContext('2d');
+        const returnChart = new Chart(returnCtx, {
+            type: 'line',
+            data: {
+                labels: ['Year 1', 'Year 2', 'Year 3'],
+                datasets: [{
+                    label: 'Equity (₦m)',
+                    data: [50, 75, 112.5],
+                    borderColor: '#10B981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        title: {
+                            display: true,
+                            text: 'Million Naira'
+                        }
+                    }
+                }
+            }
+        });
+
+        // PDF Generation
+        document.getElementById('downloadPDF').addEventListener('click', function() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4'
+            });
+
+            // Add title
+            doc.setFontSize(22);
+            doc.setTextColor(40, 40, 40);
+            doc.text('Microfinance Investment Opportunity', 105, 20, { align: 'center' });
+            doc.setFontSize(16);
+            doc.text('₦500 Million Overdraft Facility from Polaris Bank', 105, 28, { align: 'center' });
+
+            // Add summary section
+            doc.setFontSize(14);
+            doc.setTextColor(60, 60, 60);
+            doc.text('Investment Highlights:', 20, 40);
+            
+            doc.setFontSize(12);
+            const highlights = [
+                '✓ ₦500 million overdraft facility from Polaris Bank',
+                '✓ ₦50 million equity contribution as buffer (not lost)',
+                '✓ 21% annual interest paid to bank',
+                '✓ 30-35% annual interest charged to borrowers',
+                '✓ 60-day loan cycles (6 rotations per year)',
+                '✓ Conservative 5% default rate built into projections',
+                '✓ 50-70% annual return on your equity investment'
+            ];
+            
+            highlights.forEach((item, index) => {
+                doc.text(item, 25, 50 + (index * 6));
+            });
+
+            // Add profit calculation
+            doc.setFontSize(14);
+            doc.text('Profit Calculation (Per Cycle):', 20, 100);
+            doc.setFontSize(12);
+            const calculations = [
+                '• Interest Earned: ₦25 million',
+                '• Bank Payment: -₦17.5 million',
+                '• Gross Profit: ₦7.5 million',
+                '• Default (5%): -₦2.5 million',
+                '• Net Profit: ₦5 million'
+            ];
+            
+            calculations.forEach((item, index) => {
+                doc.text(item, 25, 110 + (index * 6));
+            });
+
+            // Add annual projection
+            doc.setFontSize(14);
+            doc.text('Annual Projection (6 cycles):', 120, 100);
+            doc.setFontSize(12);
+            const projections = [
+                '• Total Profit: ₦30 million',
+                '• Bank Fee (1%): -₦5 million',
+                '• Final Net Profit: ₦25 million'
+            ];
+            
+            projections.forEach((item, index) => {
+                doc.text(item, 125, 110 + (index * 6));
+            });
+
+            // Add ROI analysis
+            doc.setFontSize(14);
+            doc.text('Return on Investment Analysis:', 20, 150);
+            doc.setFontSize(12);
+            const roi = [
+                '• Equity Investment: ₦50 million',
+                '• Conservative ROI (50%): ₦25 million',
+                '• Optimized ROI (60-70%): ₦30-35 million'
+            ];
+            
+            roi.forEach((item, index) => {
+                doc.text(item, 25, 160 + (index * 6));
+            });
+
+            // Add footer
+            doc.setFontSize(10);
+            doc.setTextColor(100, 100, 100);
+            doc.text('Confidential - For Investment Discussion Only', 105, 290, { align: 'center' });
+
+            // Save the PDF
+            doc.save('Microfinance-Investment-Opportunity.pdf');
+        });
+    </script>
+</body>
+</html>
